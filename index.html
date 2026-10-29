@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>L. Andrew Rebello | AI/ML & Full-Stack Developer</title>
+<meta name="description" content="Portfolio of L. Andrew Rebello, final-year B.Tech CSE student at SRMIST specialising in AI/ML, NLP and full-stack development." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1d242d; --line:#262e38;
+  --text:#e8ecf1; --muted:#9aa6b4; --accent:#f2b65c; --accent-ink:#1a1304;
+  --radius:14px; --maxw:1040px;
+}
+:root[data-theme="light"]{
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f2eee7; --line:#e4ddd0;
+  --text:#1c2128; --muted:#5d6875; --accent:#b8650a; --accent-ink:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:Fraunces,serif;font-weight:700;text-decoration:none;font-size:1.1rem}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--text)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:1rem}
+@media(max-width:720px){.links a:not(.keep){display:none}}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:18px}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.avatar{width:220px;height:220px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-family:Fraunces,serif;font-size:4rem;color:var(--accent)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){.hero-grid{grid-template-columns:1fr}.avatar{width:140px;height:140px;font-size:2.6rem;order:-1}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:1.7rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:1.9rem;margin-bottom:28px}
+.about p{color:var(--muted);max-width:68ch;font-size:1.05rem}
+
+.timeline{display:grid;gap:18px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+.job h3{font-size:1.15rem}
+.job .when{color:var(--muted);font-size:.88rem}
+.job .org{color:var(--accent);font-size:.92rem;font-weight:500}
+.job ul{padding-left:18px;color:var(--muted);font-size:.95rem}
+.job li{margin:4px 0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.card h3{font-size:1.1rem}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 10px;border-radius:999px;align-self:flex-start}
+.card .meta{font-size:.82rem;color:var(--muted)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.skill-box h3{font-size:1rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.84rem;background:var(--surface-2);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.list{display:grid;gap:12px;list-style:none}
+.list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.95rem}
+.list small{display:block;color:var(--muted);margin-top:2px}
+
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:50ch;margin:0 auto 24px}
+footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Andrew<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="keep">Contact</a>
+      <button id="theme" aria-label="Toggle light or dark theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">AI/ML · NLP · Full-stack</p>
+        <h1>L. Andrew Rebello</h1>
+        <p class="lead">Final-year Computer Science undergraduate at SRMIST. I build AI-driven products and backend systems, from prototype to delivery, with a focus on solving real-world problems and optimising how systems run.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" id="gh-btn" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="avatar" id="avatar">LA</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>9.07</b><span>CGPA, B.Tech CSE</span></div>
+      <div class="stat"><b>2</b><span>Internships at Lambda Digital</span></div>
+      <div class="stat"><b>7</b><span>Featured projects</span></div>
+      <div class="stat"><b>1st</b><span>Red Bull Basement, SRMIST</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about reveal">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I'm a B.Tech Computer Science student specialising in AI/ML, NLP and full-stack development. My work spans deep learning pipelines (Vision Transformers, MuRIL), REST APIs, and full-stack management systems. Alongside two internships, I build and sell a Gym ERP product with a small team, which has taught me as much about shipping and talking to customers as it has about code. I also hold a TOCFL Band A certificate in Mandarin.</p>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <article class="job">
+        <div class="job-head">
+          <div><h3>Freelance Developer</h3><div class="org">Gym ERP</div></div>
+          <div class="when">Present</div>
+        </div>
+        <ul>
+          <li>Work with a small team to build and deliver a gym management platform (ERP) with a companion app for gyms.</li>
+          <li>Help sell the product directly to gym owners.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <div><h3>System Analyst Trainee</h3><div class="org">Lambda Digital, Chennai</div></div>
+          <div class="when">Jun 2025</div>
+        </div>
+        <ul>
+          <li>Project: tagminds.ai, an AI-driven enterprise asset management platform.</li>
+          <li>Assisted in requirement gathering, solution design and tech-stack evaluation.</li>
+          <li>Contributed to prototyping and designing the Material Cataloguing System.</li>
+          <li>Ensured on-time delivery of phase 1 of the project.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <div><h3>Software Developer Intern</h3><div class="org">Lambda Digital</div></div>
+          <div class="when">Dec 2024</div>
+        </div>
+        <ul>
+          <li>Project: CatalogueMDG (Catalogue Master Data Governance).</li>
+          <li>Built REST APIs with FastAPI in Python for a backend catalogue enrichment module.</li>
+          <li>Worked on data cleansing, transformation and integration from various sources into a central repository to ensure data quality.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card"><span class="tag">AI · NLP</span><h3>Thirukural Emotion Analysis via MuRIL</h3><p>Curated and labelled a custom dataset of 1,330 Thirukural couplets, mapping classical Tamil literature to primary emotional states.</p></article>
+      <article class="card"><span class="tag">Computer Vision · Healthcare</span><h3>Diabetic Retinopathy Prediction</h3><p>Developed a deep learning pipeline using Vision Transformers (ViT) to detect diabetic retinopathy from retinal images.</p></article>
+      <article class="card"><span class="tag">AI · Backend</span><h3>Crave Cart</h3><p>Architected an AI-powered retail platform that automates recipe ingredient extraction from videos and images.</p></article>
+      <article class="card"><span class="tag">Full-stack</span><h3>Gym ERP System</h3><p>Full-stack gym management platform that centralises facility operations and administrative workflows. Now sold to gym owners.</p></article>
+      <article class="card"><span class="tag">Low-power VLSI · ML</span><h3>Hardware-Optimised Video &amp; Audio Processing</h3><p>Researched and implemented approximate multipliers as a replacement for standard multipliers in ML architectures.</p></article>
+      <article class="card"><span class="tag">IoT</span><h3>Don't Forget Me Not</h3><p>Proximity alert system: a smart tracking device that prevents loss of personal objects using ESP8266/Arduino and RSSI signal monitoring.</p></article>
+      <article class="card"><span class="tag">Full-stack · Systems</span><h3>PC Building Chatbot &amp; Library DBMS</h3><p>Recommendation engine that validates hardware compatibility (sockets, wattage, dimensions) for custom PC builds.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="github" class="reveal" hidden>
+  <div class="wrap">
+    <h2>Latest on GitHub</h2>
+    <div class="cards" id="repos"></div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-box"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span></div></div>
+      <div class="skill-box"><h3>AI / Data</h3><div class="chips"><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Pattern analysis</span></div></div>
+      <div class="skill-box"><h3>Backend &amp; Systems</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">MongoDB</span><span class="chip">DBMS</span><span class="chip">ESP8266 / Arduino</span></div></div>
+      <div class="skill-box"><h3>Spoken languages</h3><div class="chips"><span class="chip">Mandarin (TOCFL Band A)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <ul class="list">
+        <li><b>B.Tech, Computer Science &amp; Engineering</b><small>SRM Institute of Science and Technology · 9.07 CGPA · present</small></li>
+        <li><b>Standard 12th</b><small>Vels Vidyashram · 2023 · 78.33%</small></li>
+        <li><b>Standard 10th</b><small>Vels Vidyashram · 2021 · 88%</small></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Certifications &amp; Awards</h2>
+      <ul class="list">
+        <li><b>AWS Certified Machine Learning Engineer – Associate</b></li>
+        <li><b>MongoDB Associate Developer</b></li>
+        <li><b>TOCFL Band A</b><small>Ministry of Education, Taiwan · TEC Certificate 2025</small></li>
+        <li><b>NPTEL: IoT, Machine Learning, Cloud Computing</b></li>
+        <li><b>1st place, Red Bull Basement</b><small>Cherry Networks, SRMIST</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>Open to internships, full-time roles and interesting collaborations in AI/ML and full-stack development.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:ar8049@srmist.edu.in">ar8049@srmist.edu.in</a>
+      <a class="btn" id="gh-btn2" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" id="li-btn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© <span id="yr"></span> L. Andrew Rebello · Built with plain HTML, CSS and JS</div></footer>
+
+<script>
+/* ====== EDIT THESE THREE LINES ====== */
+const GITHUB_USER = "YOUR-GITHUB-USERNAME";
+const LINKEDIN_URL = "";            // e.g. "https://www.linkedin.com/in/your-handle"
+const SHOW_LIVE_REPOS = true;       // pulls your latest public repos from GitHub
+/* ==================================== */
+
+const hasGH = GITHUB_USER && GITHUB_USER !== "YOUR-GITHUB-USERNAME";
+const ghUrl = hasGH ? "https://github.com/" + GITHUB_USER : "";
+["gh-btn","gh-btn2"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(hasGH) el.href=ghUrl; else el.style.display="none";
+});
+const li=document.getElementById("li-btn");
+if(LINKEDIN_URL) li.href=LINKEDIN_URL; else li.style.display="none";
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* optional photo: add photo.jpg next to index.html */
+const img=new Image();
+img.alt="Photo of L. Andrew Rebello";
+img.onload=()=>{const a=document.getElementById("avatar");a.textContent="";a.appendChild(img)};
+img.src="photo.jpg";
+
+/* theme */
+const root=document.documentElement;
+try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
+document.getElementById("theme").onclick=()=>{
+  const next=root.dataset.theme==="light"?"dark":"light";
+  root.dataset.theme=next;
+  try{localStorage.setItem("theme",next)}catch(e){}
+};
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* live GitHub repos */
+if(hasGH && SHOW_LIVE_REPOS){
+  fetch("https://api.github.com/users/"+encodeURIComponent(GITHUB_USER)+"/repos?sort=updated&per_page=30")
+    .then(r=>r.ok?r.json():Promise.reject())
+    .then(list=>{
+      const repos=list.filter(r=>!r.fork).slice(0,6);
+      if(!repos.length) return;
+      const box=document.getElementById("repos");
+      repos.forEach(r=>{
+        const a=document.createElement("a");
+        a.className="card";a.href=r.html_url;a.target="_blank";a.rel="noopener";a.style.textDecoration="none";
+        const h=document.createElement("h3");h.textContent=r.name;
+        const p=document.createElement("p");p.textContent=r.description||"No description yet.";
+        const m=document.createElement("div");m.className="meta";
+        m.textContent=[r.language,r.stargazers_count?("★ "+r.stargazers_count):""].filter(Boolean).join(" · ");
+        a.append(h,p,m);box.appendChild(a);
+      });
+      const s=document.getElementById("github");s.hidden=false;s.classList.add("in");
+    }).catch(()=>{});
+}
+</script>
+</body>
+</html>
